@@ -1,5 +1,8 @@
 # Real-Time Fraud Detection & Risk Scoring System
 
+**Live demo (dashboard):** https://fraud-risk-system-jayant.streamlit.app/
+**Live API docs:** https://fraud-risk-system.onrender.com/docs  (free tier, first request may take about a minute)
+
 An end-to-end ML system that scores card transactions in real time, **decides APPROVE / REVIEW / BLOCK by minimising business cost instead of maximising accuracy**, explains every flagged decision with SHAP, and monitors itself for data drift.
 
 <!-- After deploying, add: **Live demo:** https://YOUR-APP.onrender.com/docs (free tier, the first request may take about a minute to wake up) -->
