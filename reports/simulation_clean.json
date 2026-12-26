@@ -1,0 +1,45 @@
+{
+  "n": 6000,
+  "p50_ms": 11.091049876995385,
+  "p95_ms": 14.996529975906018,
+  "p99_ms": 19.502239837311212,
+  "tp": 57,
+  "fn": 18,
+  "fp": 1,
+  "cost": 3203.27,
+  "no_model_cost": 8854.26,
+  "final_drift": {
+    "status": "WARNING",
+    "recommended_action": "Input drift detected but scores stable: monitor closely, check upstream data.",
+    "rows_in_window": 5000,
+    "score_psi": 0.0116,
+    "n_major_drift_features": 6,
+    "top_drifting_features": [
+      {
+        "feature": "V1",
+        "psi": 1.511,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V3",
+        "psi": 1.066,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V28",
+        "psi": 0.719,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V25",
+        "psi": 0.418,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V11",
+        "psi": 0.375,
+        "status": "MAJOR"
+      }
+    ]
+  }
+}

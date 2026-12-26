@@ -1,0 +1,13 @@
+data/creditcard.csv
+__pycache__/
+.pytest_cache/
+*.pyc
+
+.venv
+.venv/
+
+.pytest_cache
+
+uv.lock
+.python-version
+pyproject.toml

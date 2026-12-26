@@ -1,0 +1,81 @@
+
+======================================================================
+1. DATA
+======================================================================
+total=284,807  fraud=492 (0.173%)
+train: 170,884 rows | fraud=360 (0.211%)
+val  :  56,961 rows | fraud= 57 (0.100%)
+test :  56,962 rows | fraud= 75 (0.132%)
+imbalance ratio 474:1  -> scale_pos_weight full=474, sqrt=21.8
+
+======================================================================
+2. MODEL COMPARISON  (threshold chosen on VALIDATION, scored on held-out TEST)
+======================================================================
+LogisticRegression   PR-AUC(test)=0.746  P=0.50 R=0.80  cost=$3,513  CI[0.63,0.85] 0.7ms/row
+RandomForest         PR-AUC(test)=0.814  P=0.82 R=0.77  cost=$3,076  CI[0.71,0.88] 4.8ms/row
+XGBoost              PR-AUC(test)=0.803  P=0.88 R=0.76  cost=$3,273  CI[0.70,0.86] 1.7ms/row
+LightGBM             PR-AUC(test)=0.796  P=0.79 R=0.76  cost=$3,343  CI[0.69,0.86] 0.7ms/row
+
+No-model baseline cost on test: $8,854
+
+======================================================================
+3. COST-SENSITIVE LEARNING (XGBoost class weighting)
+======================================================================
+             setting  test_pr_auc  thr  recall  precision  test_cost_usd
+    no weighting (1)       0.7903 0.56    0.72     0.8710        4310.83
+ sqrt weighting (22)       0.8025 0.52    0.76     0.8769        3273.27
+full weighting (474)       0.7813 0.93    0.76     0.8906        3263.27
+
+======================================================================
+4. THRESHOLD OPTIMISATION  (selected model: XGBoost)
+======================================================================
+Threshold-tuning set: 189,870 out-of-fold rows with 314 frauds (vs 57 in plain val)
+              strategy  threshold  precision  recall  flagged  missed_fraud  false_alarms  total_cost_usd  savings_vs_no_model_pct
+          default 0.50      0.500      0.877    0.76       65            18             8          3273.0                     63.0
+          max-F1 (OOF)      0.654      0.905    0.76       63            18             6          3253.0                     63.3
+   min-cost (val only)      0.520      0.877    0.76       65            18             8          3273.0                     63.0
+min-cost (time-CV OOF)      0.150      0.814    0.76       70            18            13          3323.0                     62.5
+
+======================================================================
+5. SHAP EXPLAINABILITY
+======================================================================
+Top-8 features by mean |SHAP|:
+ V4            1.819
+V14           1.517
+V12           0.970
+V11           0.582
+V10           0.564
+V1            0.474
+Amount_log    0.455
+V8            0.452
+
+======================================================================
+6. DATA DRIFT  (train reference vs test window)
+======================================================================
+feature   psi  ks_stat  ks_pvalue   status
+     V1 1.463    0.356        0.0    MAJOR
+     V3 1.062    0.462        0.0    MAJOR
+    V28 0.716    0.299        0.0    MAJOR
+    V11 0.442    0.190        0.0    MAJOR
+    V25 0.363    0.278        0.0    MAJOR
+    V12 0.298    0.112        0.0    MAJOR
+    V15 0.279    0.221        0.0    MAJOR
+    V22 0.228    0.173        0.0 MODERATE
+Prediction-score PSI (val -> test): 0.013
+
+Injected drift -> features flagged MAJOR: ['V14', 'V1', 'V3', 'V4', 'Amount_log', 'V28', 'V11', 'V25', 'V12', 'V15']
+Score PSI under injected drift: 2.082 | alert rate 0.12% -> 0.21% (a sudden jump in flag-rate = drift symptom)
+
+Rolling performance across test windows:
+  window     n  frauds  pr_auc  recall  precision
+      0 14241      23   0.896   0.783      0.857
+      1 14240      30   0.790   0.767      0.958
+      2 14240      11   0.901   0.909      0.769
+      3 14241      11   0.552   0.545      0.500
+
+======================================================================
+7. SAVING ARTIFACTS
+======================================================================
+model=XGBoost thr=0.15 | test PR-AUC=0.803 recall=0.76 precision=0.81
+cost with model $3,323 vs no model $8,854  => saves 62.5%
+Total time 132s

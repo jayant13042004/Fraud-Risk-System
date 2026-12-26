@@ -1,0 +1,45 @@
+{
+  "n": 6000,
+  "p50_ms": 35.06084997206926,
+  "p95_ms": 49.560680182185024,
+  "p99_ms": 57.71402810234579,
+  "tp": 57,
+  "fn": 18,
+  "fp": 3,
+  "cost": 4643.450000000001,
+  "no_model_cost": 13831.980000000001,
+  "final_drift": {
+    "status": "CRITICAL",
+    "recommended_action": "Score distribution shifted: investigate new fraud pattern, label recent cases, retrain.",
+    "rows_in_window": 5000,
+    "score_psi": 0.6924,
+    "n_major_drift_features": 8,
+    "top_drifting_features": [
+      {
+        "feature": "V14",
+        "psi": 1.721,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V1",
+        "psi": 1.511,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V3",
+        "psi": 1.066,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V28",
+        "psi": 0.719,
+        "status": "MAJOR"
+      },
+      {
+        "feature": "V25",
+        "psi": 0.418,
+        "status": "MAJOR"
+      }
+    ]
+  }
+}

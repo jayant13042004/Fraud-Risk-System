@@ -1,0 +1,5 @@
+strategy,threshold,precision,recall,flagged,missed_fraud,false_alarms,total_cost_usd,savings_vs_no_model_pct
+default 0.50,0.5,0.891,0.76,64,18,7,3263.0,63.1
+max-F1 (OOF),0.659,0.891,0.76,64,18,7,3263.0,63.1
+min-cost (val only),0.57,0.891,0.76,64,18,7,3263.0,63.1
+min-cost (time-CV OOF),0.25,0.814,0.76,70,18,13,3323.0,62.5

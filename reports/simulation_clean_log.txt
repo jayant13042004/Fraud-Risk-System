@@ -1,0 +1,18 @@
+Model: XGBoost | threshold=0.15 | costs={'chargeback_fee': 15.0, 'review_cost': 5.0, 'fp_friction_cost': 5.0}
+
+[ 1000] alert-rate=1.10%  p95 latency=10.3ms  drift=WARNING (score PSI=0.0142)
+[ 2000] alert-rate=1.40%  p95 latency=10.9ms  drift=WARNING (score PSI=0.0055)
+[ 3000] alert-rate=1.60%  p95 latency=10.8ms  drift=WARNING (score PSI=0.0061)
+[ 4000] alert-rate=0.90%  p95 latency=9.7ms  drift=WARNING (score PSI=0.0083)
+[ 5000] alert-rate=0.20%  p95 latency=9.8ms  drift=WARNING (score PSI=0.0079)
+[ 6000] alert-rate=0.60%  p95 latency=9.9ms  drift=WARNING (score PSI=0.0096)
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+Transactions scored : 6,000  (99 txn/s single-threaded, in-process)
+Latency  p50/p95/p99: 9.4 / 10.1 / 12.3 ms
+Decisions           : {'APPROVE': 5942, 'BLOCK': 56, 'REVIEW': 2}
+Fraud caught / missed / false alarms: 57 / 18 / 1
+Business cost       : $3,203 vs $8,854 with no model  (saves 63.8%)
+Final drift status  : WARNING  -> Input drift detected but scores stable: monitor closely, check upstream data.

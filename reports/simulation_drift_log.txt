@@ -1,0 +1,20 @@
+Model: XGBoost | threshold=0.15 | costs={'chargeback_fee': 15.0, 'review_cost': 5.0, 'fp_friction_cost': 5.0}
+
+>>> Injecting a drifted fraud pattern from txn #3000 onward (V14-2, V4+1.5, Amount x3)
+
+[ 1000] alert-rate=1.10%  p95 latency=10.3ms  drift=WARNING (score PSI=0.0142)
+[ 2000] alert-rate=1.40%  p95 latency=11.1ms  drift=WARNING (score PSI=0.0055)
+[ 3000] alert-rate=1.60%  p95 latency=10.3ms  drift=WARNING (score PSI=0.0061)
+[ 4000] alert-rate=0.90%  p95 latency=9.9ms  drift=WARNING (score PSI=0.1298)
+[ 5000] alert-rate=0.40%  p95 latency=9.9ms  drift=CRITICAL (score PSI=0.3067)
+[ 6000] alert-rate=0.60%  p95 latency=10.0ms  drift=CRITICAL (score PSI=0.6509)
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+Transactions scored : 6,000  (101 txn/s single-threaded, in-process)
+Latency  p50/p95/p99: 9.2 / 10.2 / 12.5 ms
+Decisions           : {'APPROVE': 5940, 'BLOCK': 57, 'REVIEW': 3}
+Fraud caught / missed / false alarms: 57 / 18 / 3
+Business cost       : $4,643 vs $13,832 with no model  (saves 66.4%)
+Final drift status  : CRITICAL  -> Score distribution shifted: investigate new fraud pattern, label recent cases, retrain.

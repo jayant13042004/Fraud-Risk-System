@@ -1,0 +1,202 @@
+{
+  "comparison": [
+    {
+      "model": "LogisticRegression",
+      "val_pr_auc": 0.7554,
+      "test_pr_auc": 0.7461,
+      "pr_auc_ci95": "[0.63, 0.85]",
+      "latency_ms": 1.1324,
+      "test_roc_auc": 0.9818,
+      "cost_opt_thr": 0.99,
+      "test_precision": 0.5042,
+      "test_recall": 0.8,
+      "test_f1": 0.6186,
+      "test_cost_usd": 3512.79,
+      "fit_sec": 5.9066,
+      "savings_vs_no_model_pct": 60.3
+    },
+    {
+      "model": "RandomForest",
+      "val_pr_auc": 0.7525,
+      "test_pr_auc": 0.8143,
+      "pr_auc_ci95": "[0.71, 0.88]",
+      "latency_ms": 8.1865,
+      "test_roc_auc": 0.9558,
+      "cost_opt_thr": 0.24,
+      "test_precision": 0.8169,
+      "test_recall": 0.7733,
+      "test_f1": 0.7945,
+      "test_cost_usd": 3076.01,
+      "fit_sec": 42.3059,
+      "savings_vs_no_model_pct": 65.3
+    },
+    {
+      "model": "XGBoost",
+      "val_pr_auc": 0.7847,
+      "test_pr_auc": 0.7968,
+      "pr_auc_ci95": "[0.69, 0.86]",
+      "latency_ms": 1.5135,
+      "test_roc_auc": 0.9815,
+      "cost_opt_thr": 0.57,
+      "test_precision": 0.8906,
+      "test_recall": 0.76,
+      "test_f1": 0.8201,
+      "test_cost_usd": 3263.27,
+      "fit_sec": 17.4996,
+      "savings_vs_no_model_pct": 63.1
+    },
+    {
+      "model": "LightGBM",
+      "val_pr_auc": 0.7758,
+      "test_pr_auc": 0.7961,
+      "pr_auc_ci95": "[0.69, 0.86]",
+      "latency_ms": 0.828,
+      "test_roc_auc": 0.9809,
+      "cost_opt_thr": 0.56,
+      "test_precision": 0.7917,
+      "test_recall": 0.76,
+      "test_f1": 0.7755,
+      "test_cost_usd": 3343.27,
+      "fit_sec": 18.1887,
+      "savings_vs_no_model_pct": 62.2
+    }
+  ],
+  "cost_sensitive": [
+    {
+      "setting": "no weighting (1)",
+      "test_pr_auc": 0.7866,
+      "thr": 0.54,
+      "recall": 0.72,
+      "precision": 0.9474,
+      "test_cost_usd": 4537.06
+    },
+    {
+      "setting": "sqrt weighting (22)",
+      "test_pr_auc": 0.7968,
+      "thr": 0.57,
+      "recall": 0.76,
+      "precision": 0.8906,
+      "test_cost_usd": 3263.27
+    },
+    {
+      "setting": "full weighting (474)",
+      "test_pr_auc": 0.7905,
+      "thr": 0.95,
+      "recall": 0.76,
+      "precision": 0.9048,
+      "test_cost_usd": 3253.27
+    }
+  ],
+  "thresholds": [
+    {
+      "strategy": "default 0.50",
+      "threshold": 0.5,
+      "precision": 0.891,
+      "recall": 0.76,
+      "flagged": 64,
+      "missed_fraud": 18,
+      "false_alarms": 7,
+      "total_cost_usd": 3263.0,
+      "savings_vs_no_model_pct": 63.1
+    },
+    {
+      "strategy": "max-F1 (OOF)",
+      "threshold": 0.659,
+      "precision": 0.891,
+      "recall": 0.76,
+      "flagged": 64,
+      "missed_fraud": 18,
+      "false_alarms": 7,
+      "total_cost_usd": 3263.0,
+      "savings_vs_no_model_pct": 63.1
+    },
+    {
+      "strategy": "min-cost (val only)",
+      "threshold": 0.57,
+      "precision": 0.891,
+      "recall": 0.76,
+      "flagged": 64,
+      "missed_fraud": 18,
+      "false_alarms": 7,
+      "total_cost_usd": 3263.0,
+      "savings_vs_no_model_pct": 63.1
+    },
+    {
+      "strategy": "min-cost (time-CV OOF)",
+      "threshold": 0.25,
+      "precision": 0.814,
+      "recall": 0.76,
+      "flagged": 70,
+      "missed_fraud": 18,
+      "false_alarms": 13,
+      "total_cost_usd": 3323.0,
+      "savings_vs_no_model_pct": 62.5
+    }
+  ],
+  "final": {
+    "model_name": "XGBoost",
+    "features": [
+      "Amount_log",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28"
+    ],
+    "threshold": 0.25,
+    "threshold_f1": 0.6588115692138672,
+    "review_score": 50,
+    "block_score": 85,
+    "cost_assumptions": {
+      "chargeback_fee": 15.0,
+      "review_cost": 5.0,
+      "fp_friction_cost": 5.0
+    },
+    "test_metrics": {
+      "pr_auc": 0.7967918636637459,
+      "roc_auc": 0.9815238396587387,
+      "threshold": 0.25,
+      "precision": 0.8142857142857143,
+      "recall": 0.76,
+      "f1": 0.7862068965517242,
+      "tp": 57,
+      "fp": 13,
+      "fn": 18,
+      "tn": 56874
+    },
+    "test_cost": {
+      "fn_cost": 2908.27,
+      "review_cost": 350.0,
+      "fp_friction_cost": 65.0,
+      "total": 3323.27
+    },
+    "no_model_cost": 8854.26,
+    "savings_pct": 62.5,
+    "score_psi_val_to_test": 0.009982000482353506,
+    "train_rows": 170884,
+    "trained_at": "2026-12-26 22:54"
+  }
+}

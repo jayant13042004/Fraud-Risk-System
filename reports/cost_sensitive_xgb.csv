@@ -1,0 +1,4 @@
+setting,test_pr_auc,thr,recall,precision,test_cost_usd
+no weighting (1),0.7866,0.54,0.72,0.9474,4537.06
+sqrt weighting (22),0.7968,0.57,0.76,0.8906,3263.27
+full weighting (474),0.7905,0.95,0.76,0.9048,3253.27
